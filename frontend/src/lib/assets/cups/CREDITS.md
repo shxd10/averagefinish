@@ -1,0 +1,1 @@
+all images from https://github.com/MKW-Players-Page/mkwpp-web/tree/main/public/mkw/cups

@@ -5,6 +5,7 @@ use axum::{middleware::{Next, from_fn}, http::Request, response::Response, body:
 use jsonwebtoken::{DecodingKey, Validation, decode, TokenData};
 use serde::{Serialize, Deserialize};
 use once_cell::sync::Lazy;
+use tower_http::services::{ServeDir, ServeFile};
 
 pub mod users;
 pub mod records;
@@ -47,6 +48,10 @@ pub fn router(pool: SqlitePool) -> Router {
 
                 .with_state(pool)
                 .fallback(not_found)
+        )
+        .fallback_service(
+            ServeDir::new("../frontend/build")
+                .fallback(ServeFile::new("../frontend/build/index.html"))
         )
 }
 
